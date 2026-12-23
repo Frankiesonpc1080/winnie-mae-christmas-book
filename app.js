@@ -177,9 +177,9 @@ const STORY_PAGES = [
     image: "images/page-13.jpg",
     alt: "Glowing snowy village square with Christmas tree, candy canes, snowmen, and golden hearts",
     lines: [
-      "Before we land the sleigh tonight, Santa sends warm wishes too to every wonderful family member who loves and cheers for you!",
-      "Big merry hugs for sister <strong>Shelly</strong> and sweet little <strong>Lily</strong> so bright, and to <strong>Auntie Alison</strong> and <strong>Uncle Rob</strong> on this sparkling winter night!",
-      "Plus jolly high-fives for <strong>Ryan</strong>, <strong>Sophia</strong>, and <strong>Sam</strong> as Christmas bells chime clear — wishing your whole brilliant family a magical New Year!",
+      "Before we land the sleigh tonight, Santa sends big hugs to your brilliant brothers <strong>My Nathy</strong> and <strong>My Craig</strong>, and your lovely sister <strong>Narna</strong> too!",
+      "Merry cheers for sister <strong>Shelly</strong> and sweet little <strong>Lily</strong> so bright, plus <strong>Auntie Alison</strong> and <strong>Uncle Rob</strong> on this sparkling winter night!",
+      "And jolly high-fives for <strong>Ryan</strong>, <strong>Sophia</strong>, and <strong>Sam</strong> as Christmas bells chime clear — wishing your whole wonderful family a magical New Year!",
     ],
   },
   {
