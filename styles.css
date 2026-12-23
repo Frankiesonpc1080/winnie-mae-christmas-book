@@ -1,0 +1,1077 @@
+/* =========================================================
+   Winnie-Mae's Magical Christmas Book — Styles & Print CSS
+   ========================================================= */
+
+:root {
+  --bg-night: #0f1b33;
+  --bg-card: #162646;
+  --cream: #fffaf0;
+  --cream-soft: #fff4df;
+  --crimson: #c62828;
+  --crimson-dark: #8e1919;
+  --pine: #1b5e3c;
+  --pine-light: #2d8a5b;
+  --gold: #f5b935;
+  --gold-soft: #ffe8a3;
+  --kpop-purple: #7e3af2;
+  --kpop-pink: #ec4899;
+  --sky: #2563eb;
+  --ink: #252236;
+  --ink-muted: #5a5670;
+  --border-warm: #ebd5a7;
+  --font-display: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top center, #1e355f 0%, #0f1b33 55%, #091224 100%);
+  color: #f8f5ef;
+  font-family: var(--font-body);
+  min-height: 100vh;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Subtle decorative snow */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.65) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 34% 72%, rgba(255,255,255,0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 56% 29%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(3px 3px at 78% 12%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 64%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 48%, rgba(255,255,255,0.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 66% 85%, rgba(255,255,255,0.5) 50%, transparent 51%);
+  background-size: 380px 380px;
+}
+
+/* ==================== Header & Tabs ==================== */
+.app-header {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 10px;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), #ffda75);
+  color: #3a2300;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 10px rgba(245, 185, 53, 0.35);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.12;
+  color: #fff8e7;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: #cdd9f2;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.progress-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 232, 163, 0.32);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-width: 240px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #ffd877;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.progress-track {
+  height: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #34d399, var(--gold));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tab-btn {
+  flex: 1 1 220px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: #eef3ff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+}
+
+.tab-btn small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #d32f2f, #9e1c1c);
+  border-color: var(--gold);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(198, 40, 40, 0.45);
+}
+
+/* ==================== Main Content ==================== */
+.main-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px 60px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* ==================== Helper Panel ==================== */
+.helper-panel {
+  background: linear-gradient(160deg, rgba(255, 250, 240, 0.98), rgba(255, 243, 219, 0.96));
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-bottom: 26px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.helper-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.helper-panel h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  color: var(--crimson-dark);
+  font-size: 1.35rem;
+}
+
+.helper-panel h3 {
+  margin: 14px 0 8px;
+  font-family: var(--font-display);
+  color: var(--pine);
+  font-size: 1rem;
+}
+
+.helper-panel p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid var(--border-warm);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-pill input {
+  accent-color: var(--crimson);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0 6px;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #322f47;
+}
+
+.steps-grid li {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #ecd9b5;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.imposition-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.imp-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #e4cfa2;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.imp-pill .pair-tag {
+  background: var(--pine);
+  color: #fff;
+  font-family: var(--font-display);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.imp-pill.is-side-b .pair-tag {
+  background: var(--crimson);
+}
+
+.print-tips {
+  margin-top: 12px;
+  background: #eef6ff;
+  border: 1.5px solid #b6d4fe;
+  color: #1e3a5f;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.print-tips.compact {
+  margin-top: 0;
+  max-width: 380px;
+}
+
+/* ==================== Sheet Wrapper Cards ==================== */
+.sheets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sheet-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 232, 163, 0.28);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+}
+
+.sheet-card.is-done {
+  border-color: #34d399;
+  background: rgba(27, 94, 60, 0.25);
+}
+
+.sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: #fff;
+}
+
+.sheet-badge.side-b {
+  background: var(--crimson);
+}
+
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff9ec;
+}
+
+.sheet-hint {
+  width: 100%;
+  font-size: 0.85rem;
+  color: #dbe6fb;
+  font-weight: 600;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.done-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.done-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #34d399;
+  cursor: pointer;
+}
+
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f5b935, #ff9f1c);
+  color: #2b1800;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(245, 185, 53, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.print-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(245, 185, 53, 0.45);
+}
+
+.print-btn:active {
+  transform: translateY(1px);
+}
+
+/* ==================== A4 Sheet Surface ==================== */
+.sheet-preview-frame {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 10px;
+}
+
+.a4-sheet {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+/* Screen preview uses aspect ratio matching exact A4 mm dimensions */
+.a4-booklet {
+  width: 100%;
+  max-width: 1080px;
+  aspect-ratio: 297 / 210;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.a4-full {
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 210 / 297;
+  display: flex;
+}
+
+.a4-full > .book-page {
+  width: 100%;
+  height: 100%;
+}
+
+.a4-booklet.rotate-back-180.sheet-side-back {
+  transform: rotate(180deg);
+}
+
+.a4-booklet.show-fold-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 1.2px dashed rgba(110, 95, 70, 0.35);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ==================== Individual Story Page ==================== */
+.book-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 4.2% 4.8% 4.2%;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.book-page::before {
+  content: "";
+  position: absolute;
+  inset: 2.2%;
+  border: 2.2px solid #e6cb91;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.book-page.theme-cover::before,
+.book-page.theme-back::before {
+  border: 3px solid var(--gold);
+}
+
+.book-page.theme-cover {
+  background: linear-gradient(170deg, #8e1919 0%, #b71c1c 48%, #163b2d 100%);
+  color: #fff8e7;
+  text-align: center;
+  padding: 4.2% 5%;
+}
+
+.book-page.theme-back {
+  background: linear-gradient(170deg, #163b2d 0%, #0f2947 65%, #1d2d52 100%);
+  color: #fff8e7;
+  text-align: center;
+  padding: 4.2% 5%;
+}
+
+.book-page.theme-certificate {
+  background: linear-gradient(180deg, #fffdf4 0%, #fff1cc 100%);
+  text-align: center;
+}
+
+.book-page.theme-kpop {
+  background: linear-gradient(180deg, #fdf4ff 0%, #fff5fa 60%, #fef9e7 100%);
+}
+
+.book-page.theme-rainbow {
+  background: linear-gradient(180deg, #f0f9ff 0%, #fffbeb 55%, #fef2f2 100%);
+}
+
+.book-page.theme-football {
+  background: linear-gradient(180deg, #fff5f5 0%, #fffaf0 65%, #f0fdf4 100%);
+}
+
+.book-page.theme-night {
+  background: linear-gradient(180deg, #eef2ff 0%, #fffaf0 68%, #fef3c7 100%);
+}
+
+/* Cover typography */
+.cover-pill {
+  display: inline-block;
+  align-self: center;
+  background: linear-gradient(135deg, #ffd54f, #f59e0b);
+  color: #3a1f00;
+  font-family: var(--font-display);
+  font-size: clamp(0.58rem, 1.05vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 4;
+}
+
+.cover-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.55vw, 2.15rem);
+  line-height: 1.08;
+  color: #fff8e7;
+  text-shadow: 0 3px 0 rgba(90, 12, 12, 0.7);
+  position: relative;
+  z-index: 4;
+}
+
+.cover-subtitle {
+  margin: 5px 0 8px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.62rem, 1.12vw, 0.96rem);
+  color: #ffe8a3;
+  position: relative;
+  z-index: 4;
+}
+
+.cover-img-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+  position: relative;
+  z-index: 4;
+}
+
+.cover-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.cover-footer {
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 1.05vw, 0.9rem);
+  color: #fff6d9;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 4;
+}
+
+/* Interior pages */
+.page-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 4;
+}
+
+.page-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(0.5rem, 0.85vw, 0.72rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--crimson);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.theme-kpop .page-kicker {
+  background: linear-gradient(90deg, var(--kpop-purple), var(--kpop-pink));
+}
+
+.theme-rainbow .page-kicker {
+  background: linear-gradient(90deg, #0ea5e9, #8b5cf6, #ec4899);
+}
+
+.theme-football .page-kicker {
+  background: #b91c1c;
+}
+
+.theme-certificate .page-kicker {
+  background: #b45309;
+}
+
+.page-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.75vw, 1.5rem);
+  line-height: 1.12;
+  color: var(--crimson-dark);
+  text-align: center;
+  position: relative;
+  z-index: 4;
+}
+
+.theme-kpop .page-title { color: #6b21a8; }
+.theme-rainbow .page-title { color: #0f4c81; }
+.theme-certificate .page-title { color: #92400e; }
+.theme-night .page-title { color: #1e3a8a; }
+
+.page-img-wrap {
+  flex: 1 1 56%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 4;
+}
+
+.page-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2.5px solid #e6cb91;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.theme-kpop .page-img-wrap img { border-color: #d8b4fe; }
+.theme-certificate .page-img-wrap img { border-color: var(--gold); }
+
+.story-box {
+  position: relative;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #eed9ad;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: clamp(0.56rem, 1.02vw, 0.9rem);
+  line-height: 1.38;
+  font-weight: 700;
+  color: #2b2740;
+  text-align: center;
+}
+
+.story-box p {
+  margin: 0 0 4px;
+}
+
+.story-box p:last-child {
+  margin-bottom: 0;
+}
+
+.story-box strong {
+  color: var(--crimson-dark);
+}
+
+.theme-kpop .story-box strong { color: #7e22ce; }
+.theme-football .story-box strong { color: #b91c1c; }
+
+.certificate-seal {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border: 2px dashed var(--gold);
+  border-radius: 8px;
+  background: #fffbeb;
+  font-family: var(--font-display);
+  font-size: clamp(0.54rem, 0.9vw, 0.78rem);
+  color: #78350f;
+  position: relative;
+  z-index: 4;
+}
+
+.page-footer-row {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.5rem, 0.82vw, 0.7rem);
+  color: #7c6f5b;
+  position: relative;
+  z-index: 4;
+}
+
+.page-number-badge {
+  background: #fff2cc;
+  border: 1px solid #e2c16b;
+  color: #6b4700;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.back-stamp {
+  margin-top: 6px;
+  align-self: center;
+  border: 2px dashed #ffe082;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: clamp(0.55rem, 0.92vw, 0.8rem);
+  color: #ffe8a3;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 4;
+}
+
+/* ==================== Digital Reader ==================== */
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 232, 163, 0.3);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, #d32f2f, #9e1c1c);
+  color: #fff;
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.reader-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.reader-indicator select {
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--gold);
+  background: #fffaf0;
+  color: var(--ink);
+}
+
+.reader-stage {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.reader-stage .book-page {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 148.5 / 210;
+  border-radius: 14px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+.reader-stage .cover-title { font-size: clamp(1.5rem, 3.8vw, 2.3rem); }
+.reader-stage .cover-subtitle { font-size: clamp(0.85rem, 1.8vw, 1.05rem); }
+.reader-stage .cover-pill { font-size: 0.85rem; }
+.reader-stage .cover-footer { font-size: 0.95rem; }
+.reader-stage .page-title { font-size: clamp(1.2rem, 2.8vw, 1.7rem); }
+.reader-stage .story-box { font-size: clamp(0.85rem, 1.75vw, 1.04rem); padding: 10px 14px; }
+.reader-stage .page-kicker { font-size: 0.76rem; }
+.reader-stage .page-footer-row { font-size: 0.78rem; }
+.reader-stage .certificate-seal { font-size: 0.85rem; }
+.reader-stage .back-stamp { font-size: 0.85rem; }
+
+.reader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.thumb-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 6px;
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.thumb-btn:hover { transform: translateY(-2px); border-color: rgba(255, 232, 163, 0.7); }
+.thumb-btn.active { border-color: var(--gold); background: rgba(245, 185, 53, 0.22); }
+
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* ==================== Footer ==================== */
+.app-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+  color: #b7c8eb;
+  font-size: 0.9rem;
+}
+
+/* ==================== Full-Size A4 Typography Scaling ==================== */
+.a4-full .book-page {
+  padding: 12mm 13mm 11mm;
+}
+.a4-full .cover-pill { font-size: 10.5pt; padding: 5px 16px; }
+.a4-full .cover-title { font-size: 32pt; }
+.a4-full .cover-subtitle { font-size: 14pt; }
+.a4-full .cover-footer { font-size: 13pt; }
+.a4-full .page-kicker { font-size: 9pt; }
+.a4-full .page-title { font-size: 22pt; margin-bottom: 4mm; }
+.a4-full .story-box { font-size: 13.5pt; line-height: 1.48; padding: 5mm 6mm; }
+.a4-full .certificate-seal { font-size: 11pt; }
+.a4-full .back-stamp { font-size: 11pt; }
+.a4-full .page-footer-row { font-size: 9.5pt; }
+
+/* ==================== PRINT STYLES (EXACT A4) ==================== */
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    min-height: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .snow-layer,
+  .app-header,
+  .app-footer,
+  .helper-panel,
+  .sheet-bar {
+    display: none !important;
+  }
+
+  .main-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Show all tab panels only if they contain the printing target */
+  .tab-panel {
+    display: none !important;
+  }
+  .tab-panel.has-printing {
+    display: block !important;
+  }
+
+  .sheets-stack {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .sheet-card {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .sheet-card.has-printing {
+    display: block !important;
+  }
+
+  .sheet-preview-frame {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  .a4-sheet {
+    display: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .a4-sheet.is-printing {
+    display: grid !important;
+  }
+
+  /* Booklet Mode: A4 Landscape (297mm × 210mm, trimmed 0.5mm to avoid blank trailing page) */
+  .a4-booklet.is-printing {
+    width: 297mm !important;
+    height: 209.5mm !important;
+    max-width: none !important;
+    max-height: 209.5mm !important;
+    aspect-ratio: auto !important;
+    grid-template-columns: 148.5mm 148.5mm !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .a4-booklet.is-printing .book-page {
+    width: 148.5mm !important;
+    height: 209.5mm !important;
+    padding: 9mm 9.5mm 8.5mm !important;
+  }
+
+  .a4-booklet.is-printing .book-page::before {
+    inset: 4.5mm !important;
+  }
+
+  .a4-booklet.is-printing .cover-pill { font-size: 8.5pt !important; padding: 3px 11px !important; }
+  .a4-booklet.is-printing .cover-title { font-size: 22pt !important; }
+  .a4-booklet.is-printing .cover-subtitle { font-size: 10.5pt !important; }
+  .a4-booklet.is-printing .cover-footer { font-size: 9.5pt !important; }
+  .a4-booklet.is-printing .page-kicker { font-size: 7pt !important; }
+  .a4-booklet.is-printing .page-title { font-size: 15.5pt !important; margin-bottom: 2.5mm !important; }
+  .a4-booklet.is-printing .story-box { font-size: 9.8pt !important; line-height: 1.4 !important; padding: 3.5mm 4.5mm !important; }
+  .a4-booklet.is-printing .certificate-seal { font-size: 8pt !important; }
+  .a4-booklet.is-printing .back-stamp { font-size: 8pt !important; }
+  .a4-booklet.is-printing .page-footer-row { font-size: 7pt !important; }
+
+  /* Full-Size Mode: A4 Portrait (210mm × 297mm, trimmed 0.5mm to avoid blank trailing page) */
+  .a4-full.is-printing {
+    display: flex !important;
+    width: 209.5mm !important;
+    height: 296.5mm !important;
+    max-width: none !important;
+    max-height: 296.5mm !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .a4-full.is-printing .book-page {
+    width: 209.5mm !important;
+    height: 296.5mm !important;
+    padding: 12mm 13mm 11mm !important;
+  }
+
+  .a4-full.is-printing .book-page::before {
+    inset: 6mm !important;
+  }
+
+  .a4-full.is-printing .cover-pill { font-size: 11pt !important; }
+  .a4-full.is-printing .cover-title { font-size: 33pt !important; }
+  .a4-full.is-printing .cover-subtitle { font-size: 14.5pt !important; }
+  .a4-full.is-printing .cover-footer { font-size: 13pt !important; }
+  .a4-full.is-printing .page-kicker { font-size: 9pt !important; }
+  .a4-full.is-printing .page-title { font-size: 22pt !important; margin-bottom: 4mm !important; }
+  .a4-full.is-printing .story-box { font-size: 13.5pt !important; line-height: 1.48 !important; padding: 5mm 6mm !important; }
+  .a4-full.is-printing .certificate-seal { font-size: 11pt !important; }
+  .a4-full.is-printing .back-stamp { font-size: 11pt !important; }
+  .a4-full.is-printing .page-footer-row { font-size: 9.5pt !important; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winnie-Mae's Magical Christmas Book — From Santa Claus &amp; His Reindeer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style id="dynamic-page-style">
+    @page { size: A4 landscape; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="snow-layer no-print" aria-hidden="true"></div>
+
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">North Pole Press • 2026</span>
+        <h1>Winnie-Mae’s Magical Christmas Book</h1>
+        <p class="subtitle">A personalised A4 storybook from Santa Claus &amp; His Reindeer — ready for 1-page-at-a-time printing</p>
+      </div>
+      <div class="progress-card" id="progress-card">
+        <div class="progress-top">
+          <span id="progress-label">0 / 8 sides printed</span>
+          <button type="button" class="link-btn" id="reset-progress-btn">Reset checklist</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Book views">
+      <button type="button" class="tab-btn active" data-tab="booklet" role="tab" aria-selected="true">
+        🖨️ Booklet Print Studio <small>(4 A4 Sheets • 8 Sides)</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="reader" role="tab" aria-selected="false">
+        📖 Read Together <small>(Pages 1–16 in Order)</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="full" role="tab" aria-selected="false">
+        📄 Full-Size A4 Print <small>(1 Page Per Side)</small>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== BOOKLET PRINT STUDIO ==================== -->
+    <section id="tab-booklet" class="tab-panel active">
+      <div class="helper-panel no-print">
+        <div class="helper-header">
+          <div>
+            <h2>How to Print on a 1-Page-at-a-Time Printer</h2>
+            <p>Each A4 landscape sheet prints <strong>two storybook pages side by side</strong>. Fold the 4 printed sheets in half together to make a 16-page book!</p>
+          </div>
+          <div class="toggles">
+            <label class="toggle-pill">
+              <input type="checkbox" id="toggle-rotate-back" />
+              <span>Rotate Back Sides (Side B) 180°</span>
+            </label>
+            <label class="toggle-pill">
+              <input type="checkbox" id="toggle-fold-line" checked />
+              <span>Show Faint Centre Fold Line</span>
+            </label>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li><strong>Print Side A</strong> of Sheet 1 (Pages <strong>16 | 1</strong>) on a fresh A4 sheet.</li>
+          <li><strong>Flip the sheet</strong> horizontally (like turning a page) and pop it back into your printer tray. <em>(If Side B prints upside down on your printer, tick “Rotate Back Sides 180°” above!)</em></li>
+          <li><strong>Print Side B</strong> (Pages <strong>2 | 15</strong>). Repeat for Sheets 2, 3, and 4 using each card’s button.</li>
+          <li><strong>Stack &amp; fold:</strong> Put Sheet 1 (<strong>16 | 1</strong>) on the bottom, then Sheet 2, Sheet 3, and Sheet 4 (<strong>8 | 9</strong>) on top. Fold the whole stack right down the middle!</li>
+        </ol>
+
+        <div class="imposition-table-wrap">
+          <h3>Quick Print Map (Exact Saddle-Stitch Maths for 16 Pages)</h3>
+          <div class="imposition-pills" id="imposition-summary"></div>
+        </div>
+
+        <div class="print-tips">
+          <strong>Printer dialog tip:</strong> Choose <strong>Landscape</strong>, Paper Size <strong>A4</strong>, Scale <strong>100% (Actual Size)</strong>, and turn <strong>Headers &amp; Footers OFF</strong> &amp; <strong>Background Graphics ON</strong>.
+        </div>
+      </div>
+
+      <div id="booklet-container" class="sheets-stack"></div>
+    </section>
+
+    <!-- ==================== DIGITAL READER ==================== -->
+    <section id="tab-reader" class="tab-panel">
+      <div class="reader-toolbar no-print">
+        <button type="button" class="nav-btn" id="reader-prev">⬅ Previous Page</button>
+        <div class="reader-indicator">
+          <span id="reader-page-num">Page 1 of 16</span>
+          <select id="reader-jump" aria-label="Jump to page"></select>
+        </div>
+        <button type="button" class="nav-btn" id="reader-next">Next Page ➡</button>
+      </div>
+
+      <div class="reader-stage no-print" id="reader-stage"></div>
+
+      <div class="reader-grid no-print" id="reader-grid"></div>
+    </section>
+
+    <!-- ==================== FULL-SIZE A4 FALLBACK ==================== -->
+    <section id="tab-full" class="tab-panel">
+      <div class="helper-panel no-print">
+        <div class="helper-header">
+          <div>
+            <h2>Full-Size A4 Print Mode (1 Story Page Per Side)</h2>
+            <p>Want a giant A4 picture book instead of a folded booklet? Print pages <strong>1–16</strong> individually below, or print odd pages first then flip and print even pages (8 sheets total).</p>
+          </div>
+          <div class="print-tips compact">
+            <strong>Printer dialog tip:</strong> Choose <strong>Portrait</strong>, Paper Size <strong>A4</strong>, Scale <strong>100%</strong>, <strong>Background Graphics ON</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div id="full-a4-container" class="sheets-stack full-stack"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>Made with love &amp; North Pole sparkle for <strong>Winnie-Mae</strong> in New Holland • Christmas 2026 🎄🎅✨</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
