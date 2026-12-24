@@ -499,8 +499,21 @@ html, body {
   height: 100%;
 }
 
-.a4-booklet.rotate-back-180.sheet-side-back {
-  transform: rotate(180deg);
+.rotate-pill {
+  display: inline-block;
+  background: rgba(245, 185, 53, 0.2);
+  border: 1px solid rgba(255, 224, 130, 0.65);
+  color: #ffe8a3;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.rotate-pill.is-off {
+  opacity: 0.45;
+  text-decoration: line-through;
 }
 
 .a4-booklet.show-fold-line::after {
@@ -1018,6 +1031,11 @@ html, body {
     overflow: hidden !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
+  }
+
+  .a4-booklet.is-printing.rotate-back-180.sheet-side-back {
+    transform: rotate(180deg) !important;
+    transform-origin: center center !important;
   }
 
   .a4-booklet.is-printing .book-page {

@@ -406,18 +406,27 @@ function initBookletView() {
     )
     .join("");
 
+  const rotateToggle = document.getElementById("toggle-rotate-back");
+  const rotateDefault = rotateToggle ? rotateToggle.checked : false;
+
   container.innerHTML = sides
     .map((s) => {
       const checked = printedSet.has(s.id) ? "checked" : "";
       const doneCls = printedSet.has(s.id) ? "is-done" : "";
       const sideCls = s.side === "B" ? "sheet-side-back" : "sheet-side-front";
+      const rotCls = s.side === "B" && rotateDefault ? "rotate-back-180" : "";
       const badgeCls = s.side === "B" ? "side-b" : "";
+      const rotateBadge =
+        s.side === "B"
+          ? `<span class="rotate-pill ${rotateDefault ? "" : "is-off"}">↻ Auto-rotates 180° on print</span>`
+          : "";
       return `
         <div class="sheet-card ${doneCls}" data-card-id="${s.id}">
           <div class="sheet-bar no-print">
             <div class="sheet-meta">
               <span class="sheet-badge ${badgeCls}">Sheet ${s.sheetNum} • Side ${s.side} (${s.sideLabel})</span>
               <span class="sheet-title">Left: Page ${s.left} &nbsp;|&nbsp; Right: Page ${s.right}</span>
+              ${rotateBadge}
               <span class="sheet-hint">${escapeHtml(s.hint)}</span>
             </div>
             <div class="sheet-actions">
@@ -431,7 +440,7 @@ function initBookletView() {
             </div>
           </div>
           <div class="sheet-preview-frame">
-            <div class="a4-sheet a4-booklet show-fold-line ${sideCls}" id="${s.id}">
+            <div class="a4-sheet a4-booklet show-fold-line ${sideCls} ${rotCls}" id="${s.id}">
               ${renderStoryPage(s.left)}
               ${renderStoryPage(s.right)}
             </div>
@@ -477,12 +486,18 @@ function initBookletView() {
     updateProgressUI(sides.length);
   });
 
-  const rotateToggle = document.getElementById("toggle-rotate-back");
-  rotateToggle.addEventListener("change", () => {
+  const applyRotateBack = () => {
+    const enabled = rotateToggle.checked;
     document.querySelectorAll(".a4-booklet.sheet-side-back").forEach((el) => {
-      el.classList.toggle("rotate-back-180", rotateToggle.checked);
+      el.classList.toggle("rotate-back-180", enabled);
     });
-  });
+    document.querySelectorAll(".rotate-pill").forEach((el) => {
+      el.classList.toggle("is-off", !enabled);
+      el.textContent = enabled ? "↻ Auto-rotates 180° on print" : "↻ 180° rotation off";
+    });
+  };
+  applyRotateBack();
+  rotateToggle.addEventListener("change", applyRotateBack);
 
   const foldToggle = document.getElementById("toggle-fold-line");
   foldToggle.addEventListener("change", () => {
