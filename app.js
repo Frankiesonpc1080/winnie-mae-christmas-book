@@ -132,8 +132,8 @@ const STORY_PAGES = [
     theme: "theme-rainbow",
     kicker: "Chapter 8 • Monday Adventures",
     title: "Daddy Paul, Poppy & Rainbows!",
-    image: "images/page-10.jpg",
-    alt: "Fluffy golden-brown cartoon dog wearing a red bow beside a glowing rainbow and colourful crafts",
+    image: "images/page-10.jpg?v=10",
+    alt: "Adorable black, tan and white cartoon chihuahua wearing a red bow beside a glowing rainbow and Christmas presents",
     lines: [
       "Santa loves your special <strong>Monday nights</strong> — the cosiest start to the week! First, off to <strong>Daddy Paul’s</strong> house you go with happy giggles on each cheek.",
       "There’s cuddles and a waggy tail from <strong>Poppy</strong>, Paul’s lovely dog! (Rudolph thinks Poppy deserves a tasty biscuit and a big soft Christmas hug!)",
