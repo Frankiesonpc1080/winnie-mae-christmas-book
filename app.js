@@ -188,7 +188,7 @@ const STORY_PAGES = [
     theme: "theme-night",
     kicker: "Chapter 12 • Follow the Lights!",
     title: "The Flashing Tree in the Front Window!",
-    image: "images/page-14.jpg",
+    image: "images/page-14.jpg?v=9",
     alt: "Cozy snowy house with a glowing Christmas tree covered in bright flashing lights right in the front window",
     lines: [
       "On Christmas Eve in <strong>New Holland</strong>, Santa doesn’t need a map or a clue, because your house shines the brightest of all beneath the midnight blue!",
