@@ -34,7 +34,7 @@ const STORY_PAGES = [
     theme: "",
     kicker: "Chapter 1 • Off We Go!",
     title: "Flying Straight to New Holland!",
-    image: "images/page-03.jpg?v=7",
+    image: "images/page-03.jpg?v=8",
     alt: "Santa flying his red sleigh pulled by reindeer above a snowy English village",
     lines: [
       "Jingle-jangle! Up above the snowy starry night, Santa packed his shiny sleigh and pulled the ribbons tight.",
