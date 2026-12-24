@@ -48,8 +48,8 @@ const STORY_PAGES = [
     theme: "",
     kicker: "Chapter 2 • Super Reader",
     title: "Read to the Beat Superstar!",
-    image: "images/page-04.jpg",
-    alt: "Happy 5-year-old cartoon girl reading a glowing storybook with floating musical notes and clapping elves",
+    image: "images/page-04.jpg?v=5",
+    alt: "Warm realistic photo of Winnie-Mae with blonde hair and purple glasses in a red Christmas jumper reading a glowing storybook",
     lines: [
       "The elves all tapped their pointy shoes and clapped a happy beat when Santa read the shiny news from Winnie-Mae’s sweet street.",
       "“You smashed the <strong>‘Read to the Beat’</strong> challenge!” Santa laughed with pride. “Every single book you read made magic grow inside!”",
