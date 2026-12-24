@@ -48,7 +48,7 @@ const STORY_PAGES = [
     theme: "",
     kicker: "Chapter 2 • Super Reader",
     title: "Read to the Beat Superstar!",
-    image: "images/page-04.jpg?v=5",
+    image: "images/page-04.jpg?v=6",
     alt: "Warm realistic photo of Winnie-Mae with blonde hair and purple glasses in a red Christmas jumper reading a glowing storybook",
     lines: [
       "The elves all tapped their pointy shoes and clapped a happy beat when Santa read the shiny news from Winnie-Mae’s sweet street.",
@@ -90,7 +90,7 @@ const STORY_PAGES = [
     theme: "theme-kpop",
     kicker: "Chapter 5 • K-Pop Magic",
     title: "K-Pop Sparkle & Rumi!",
-    image: "images/page-07.jpg",
+    image: "images/page-07.jpg?v=6",
     alt: "Cartoon K-pop superstar with long purple braid in a bright yellow jacket on a rainbow stage with a dancing reindeer",
     lines: [
       "Now Santa knows a brilliant fact (his elves love dancing too!): you adore awesome <strong>K-pop</strong> tunes and bright star-powered grooves!",
